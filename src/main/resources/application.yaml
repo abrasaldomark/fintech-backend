@@ -1,0 +1,19 @@
+spring:
+  profiles:
+    # Automatically activate 'local' profile for local development.
+    # This loads application-local.yaml which contains real credentials (blocked by .gitignore).
+    # On a staging/production server, set SPRING_PROFILES_ACTIVE=prod instead.
+    active: local
+  datasource:
+    # SECURITY: Credentials are loaded from environment variables at runtime.
+    # The real values live in application-local.yaml (blocked by .gitignore) and are NEVER committed to Git.
+    url: jdbc:postgresql://localhost:5432/fintech_db
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
