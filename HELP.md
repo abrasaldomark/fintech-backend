@@ -1,5 +1,27 @@
 # Getting Started
 
+## Local Setup
+
+When cloning this project to a new workstation, you must set up the database and local properties file.
+
+1. **Start the database:**
+   Run the following command to start the PostgreSQL container:
+   ```bash
+   docker compose up -d
+   ```
+
+2. **Setup your local properties:**
+   Because `application-local.yaml` contains secrets, it is ignored by Git. 
+   Copy the example file to create your own configuration:
+   ```bash
+   cp src/main/resources/application-local.yaml.example src/main/resources/application-local.yaml
+   ```
+   Then modify `application-local.yaml` if you need to use different database credentials.
+
+3. **Run the Application:**
+   ```bash
+   ./mvnw spring-boot:run
+   ```
 ### Reference Documentation
 For further reference, please consider the following sections:
 

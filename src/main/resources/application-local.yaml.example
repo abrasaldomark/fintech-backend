@@ -1,0 +1,6 @@
+spring:
+  datasource:
+    # Set this to the postgres username (default: postgres)
+    username: postgres
+    # Set this to the postgres password (default: password)
+    password: password
