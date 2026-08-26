@@ -32,10 +32,10 @@ public class TransactionServiceTest {
         // 1. ARRANGE: Create our fake user and the Master System Account
         String email = "mark@test.com";
         com.devmarkabrasaldo.api.entity.User user = new com.devmarkabrasaldo.api.entity.User(email, "password", "Mark");
-        com.devmarkabrasaldo.api.entity.Wallet userWallet = new com.devmarkabrasaldo.api.entity.Wallet(user, new java.math.BigDecimal("100.00"), "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount userWallet = new com.devmarkabrasaldo.api.entity.WalletAccount(user, new java.math.BigDecimal("100.00"), "USD");
 
         com.devmarkabrasaldo.api.entity.User systemUser = new com.devmarkabrasaldo.api.entity.User("system@fintech.com", "NO_LOGIN", "SYSTEM");
-        com.devmarkabrasaldo.api.entity.Wallet systemWallet = new com.devmarkabrasaldo.api.entity.Wallet(systemUser, java.math.BigDecimal.ZERO, "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount systemWallet = new com.devmarkabrasaldo.api.entity.WalletAccount(systemUser, java.math.BigDecimal.ZERO, "USD");
         com.devmarkabrasaldo.api.dto.TransactionDtos.DepositRequest request = new com.devmarkabrasaldo.api.dto.TransactionDtos.DepositRequest(new java.math.BigDecimal("50.00"));
         // Train our mock repositories for BOTH accounts!
         org.mockito.Mockito.when(userRepository.findByEmail(email)).thenReturn(java.util.Optional.of(user));
@@ -89,8 +89,8 @@ public class TransactionServiceTest {
         com.devmarkabrasaldo.api.entity.User sender = new com.devmarkabrasaldo.api.entity.User(senderEmail, "password", "Sender");
         com.devmarkabrasaldo.api.entity.User receiver = new com.devmarkabrasaldo.api.entity.User(receiverEmail, "password", "Receiver");
 
-        com.devmarkabrasaldo.api.entity.Wallet senderWallet = new com.devmarkabrasaldo.api.entity.Wallet(sender, new java.math.BigDecimal("200.00"), "USD");
-        com.devmarkabrasaldo.api.entity.Wallet receiverWallet = new com.devmarkabrasaldo.api.entity.Wallet(receiver, new java.math.BigDecimal("50.00"), "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount senderWallet = new com.devmarkabrasaldo.api.entity.WalletAccount(sender, new java.math.BigDecimal("200.00"), "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount receiverWallet = new com.devmarkabrasaldo.api.entity.WalletAccount(receiver, new java.math.BigDecimal("50.00"), "USD");
 
         com.devmarkabrasaldo.api.dto.TransactionDtos.TransferRequest request = new com.devmarkabrasaldo.api.dto.TransactionDtos.TransferRequest(receiverEmail, new java.math.BigDecimal("75.00"));
 
@@ -132,8 +132,8 @@ public class TransactionServiceTest {
         com.devmarkabrasaldo.api.entity.User sender = new com.devmarkabrasaldo.api.entity.User(senderEmail, "password", "Sender");
         com.devmarkabrasaldo.api.entity.User receiver = new com.devmarkabrasaldo.api.entity.User(receiverEmail, "password", "Receiver");
 
-        com.devmarkabrasaldo.api.entity.Wallet senderWallet = new com.devmarkabrasaldo.api.entity.Wallet(sender, new java.math.BigDecimal("20.00"), "USD");
-        com.devmarkabrasaldo.api.entity.Wallet receiverWallet = new com.devmarkabrasaldo.api.entity.Wallet(receiver, new java.math.BigDecimal("50.00"), "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount senderWallet = new com.devmarkabrasaldo.api.entity.WalletAccount(sender, new java.math.BigDecimal("20.00"), "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount receiverWallet = new com.devmarkabrasaldo.api.entity.WalletAccount(receiver, new java.math.BigDecimal("50.00"), "USD");
 
         // The sender tries to send $75, which they don't have!
         com.devmarkabrasaldo.api.dto.TransactionDtos.TransferRequest request = new com.devmarkabrasaldo.api.dto.TransactionDtos.TransferRequest(receiverEmail, new java.math.BigDecimal("75.00"));
@@ -161,11 +161,11 @@ public class TransactionServiceTest {
         // 1. ARRANGE
         String email = "mark@test.com";
         com.devmarkabrasaldo.api.entity.User user = new com.devmarkabrasaldo.api.entity.User(email, "password", "Mark");
-        com.devmarkabrasaldo.api.entity.Wallet userWallet = new com.devmarkabrasaldo.api.entity.Wallet(user, new java.math.BigDecimal("100.00"), "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount userWallet = new com.devmarkabrasaldo.api.entity.WalletAccount(user, new java.math.BigDecimal("100.00"), "USD");
 
         com.devmarkabrasaldo.api.entity.User systemUser = new com.devmarkabrasaldo.api.entity.User("system@fintech.com", "NO_LOGIN", "SYSTEM");
         // Let's say the bank owes users $50 total right now
-        com.devmarkabrasaldo.api.entity.Wallet systemWallet = new com.devmarkabrasaldo.api.entity.Wallet(systemUser, new java.math.BigDecimal("-50.00"), "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount systemWallet = new com.devmarkabrasaldo.api.entity.WalletAccount(systemUser, new java.math.BigDecimal("-50.00"), "USD");
         com.devmarkabrasaldo.api.dto.TransactionDtos.WithdrawRequest request = new com.devmarkabrasaldo.api.dto.TransactionDtos.WithdrawRequest(new java.math.BigDecimal("40.00"));
         org.mockito.Mockito.when(userRepository.findByEmail(email)).thenReturn(java.util.Optional.of(user));
         org.mockito.Mockito.when(walletRepository.findByUser(user)).thenReturn(java.util.Optional.of(userWallet));
@@ -195,7 +195,7 @@ public class TransactionServiceTest {
         String email = "mark@test.com";
         com.devmarkabrasaldo.api.entity.User user = new com.devmarkabrasaldo.api.entity.User(email, "password", "Mark");
         // User only has $10
-        com.devmarkabrasaldo.api.entity.Wallet wallet = new com.devmarkabrasaldo.api.entity.Wallet(user, new java.math.BigDecimal("10.00"), "USD");
+        com.devmarkabrasaldo.api.entity.WalletAccount wallet = new com.devmarkabrasaldo.api.entity.WalletAccount(user, new java.math.BigDecimal("10.00"), "USD");
         // Request to withdraw $50
         com.devmarkabrasaldo.api.dto.TransactionDtos.WithdrawRequest request = new com.devmarkabrasaldo.api.dto.TransactionDtos.WithdrawRequest(new java.math.BigDecimal("50.00"));
 

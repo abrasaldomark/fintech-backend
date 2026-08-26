@@ -1,7 +1,7 @@
 package com.devmarkabrasaldo.api.service;
 
 import com.devmarkabrasaldo.api.entity.User;
-import com.devmarkabrasaldo.api.entity.Wallet;
+import com.devmarkabrasaldo.api.entity.WalletAccount;
 import com.devmarkabrasaldo.api.repository.UserRepository;
 import com.devmarkabrasaldo.api.repository.WalletRepository;
 import org.junit.jupiter.api.Test;
@@ -41,7 +41,7 @@ public class WalletServiceTest {
         // 1. ARRANGE (Set up the fake data)
         String testEmail = "test@test.com";
         User mockUser = new User(testEmail, "password", "Test User");
-        Wallet mockWallet = new Wallet(mockUser, new BigDecimal("150.00"), "USD");
+        WalletAccount mockWallet = new WalletAccount(mockUser, new BigDecimal("150.00"), "USD");
 
         // Here we train our mocks: "If the service asks for this email, return this mock user!"
         when(userRepository.findByEmail(testEmail)).thenReturn(Optional.of(mockUser));

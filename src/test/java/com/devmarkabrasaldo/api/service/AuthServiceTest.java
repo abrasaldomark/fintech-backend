@@ -53,7 +53,7 @@ public class AuthServiceTest {
 
         // Verify that the service actually called .save() to store the User and the Wallet in the DB!
         org.mockito.Mockito.verify(userRepository).save(org.mockito.ArgumentMatchers.any(com.devmarkabrasaldo.api.entity.User.class));
-        org.mockito.Mockito.verify(walletRepository).save(org.mockito.ArgumentMatchers.any(com.devmarkabrasaldo.api.entity.Wallet.class));
+        org.mockito.Mockito.verify(walletRepository).save(org.mockito.ArgumentMatchers.any(com.devmarkabrasaldo.api.entity.WalletAccount.class));
     }
 
     /**

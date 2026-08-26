@@ -2,7 +2,7 @@ package com.devmarkabrasaldo.api.service;
 
 import com.devmarkabrasaldo.api.dto.AuthDtos.*;
 import com.devmarkabrasaldo.api.entity.User;
-import com.devmarkabrasaldo.api.entity.Wallet;
+import com.devmarkabrasaldo.api.entity.WalletAccount;
 import com.devmarkabrasaldo.api.repository.UserRepository;
 import com.devmarkabrasaldo.api.repository.WalletRepository;
 import com.devmarkabrasaldo.api.security.JwtUtil;
@@ -44,8 +44,8 @@ public class AuthService {
         User newUser = new User(request.email(), scrambledPassword, request.name());
         userRepository.save(newUser);
 
-        // 4. Create a new empty Wallet for this user (every new user gets a wallet!)
-        Wallet newWallet = new Wallet(newUser, BigDecimal.ZERO, "USD");
+        // 4. Create a new empty WalletAccount for this user (every new user gets a wallet!)
+        WalletAccount newWallet = new WalletAccount(newUser, BigDecimal.ZERO, "USD");
         walletRepository.save(newWallet);
 
         // 5. Generate both tokens for them so they can immediately log in

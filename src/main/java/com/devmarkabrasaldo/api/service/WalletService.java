@@ -1,7 +1,7 @@
 package com.devmarkabrasaldo.api.service;
 
 import com.devmarkabrasaldo.api.entity.User;
-import com.devmarkabrasaldo.api.entity.Wallet;
+import com.devmarkabrasaldo.api.entity.WalletAccount;
 import com.devmarkabrasaldo.api.repository.UserRepository;
 import com.devmarkabrasaldo.api.repository.WalletRepository;
 import org.springframework.stereotype.Service;
@@ -28,7 +28,7 @@ public class WalletService {
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         // 2. Find the wallet that belongs to this user
-        Wallet wallet = walletRepository.findByUser(user)
+        WalletAccount wallet = walletRepository.findByUser(user)
                 .orElseThrow(() -> new RuntimeException("Wallet not found for this user"));
 
         // 3. Return the balance!

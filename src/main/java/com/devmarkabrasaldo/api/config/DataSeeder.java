@@ -1,7 +1,7 @@
 package com.devmarkabrasaldo.api.config;
 
 import com.devmarkabrasaldo.api.entity.User;
-import com.devmarkabrasaldo.api.entity.Wallet;
+import com.devmarkabrasaldo.api.entity.WalletAccount;
 import com.devmarkabrasaldo.api.repository.UserRepository;
 import com.devmarkabrasaldo.api.repository.WalletRepository;
 import org.springframework.boot.CommandLineRunner;
@@ -31,7 +31,7 @@ public class DataSeeder {
                 // 2. Create the System Wallet starting at $0.00
                 // As users deposit cash, this balance will go NEGATIVE (a liability).
                 // It tracks exactly how much money the bank "owes" its users!
-                Wallet systemWallet = new Wallet(systemUser, BigDecimal.ZERO, "USD");
+                WalletAccount systemWallet = new WalletAccount(systemUser, BigDecimal.ZERO, "USD");
                 walletRepository.save(systemWallet);
 
                 System.out.println("✅ Master System Account Successfully Initialized!");

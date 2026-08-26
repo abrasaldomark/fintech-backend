@@ -5,8 +5,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /**
- * The Transaction entity records the movement of money between two Wallets.
- * It is marked as an @Entity so Spring Boot will create a 'transactions' table for it.
+ * The Transaction entity records the movement of money between two Accounts.
  */
 @Entity
 @Table(name = "transactions")
@@ -16,24 +15,21 @@ public class Transaction {
         PENDING, COMPLETED, FAILED
     }
 
-    // Our brand new enum!
     public enum Type {
-        TRANSFER, DEPOSIT, WITHDRAWAL
+        TRANSFER, DEPOSIT, WITHDRAWAL, CREDIT_DRAWDOWN, CREDIT_REPAYMENT
     }
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Many transactions can belong to one sender wallet
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "sender_wallet_id")
-    private Wallet senderWallet;
+    @JoinColumn(name = "sender_account_id")
+    private Account senderAccount;
 
-    // Many transactions can belong to one receiver wallet
     @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "receiver_wallet_id", nullable = false)
-    private Wallet receiverWallet;
+    @JoinColumn(name = "receiver_account_id", nullable = false)
+    private Account receiverAccount;
 
     @Column(nullable = false, precision = 19, scale = 4)
     private BigDecimal amount;
@@ -41,7 +37,7 @@ public class Transaction {
     @Column(nullable = false)
     private LocalDateTime timestamp;
 
-    @Enumerated(EnumType.STRING) // Saves "COMPLETED" as text in the DB instead of a number
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private Status status;
 
@@ -51,25 +47,24 @@ public class Transaction {
 
     public Transaction() {}
 
-    public Transaction(Wallet senderWallet, Wallet receiverWallet, BigDecimal amount, Status status, Type type) {
-        this.senderWallet = senderWallet;
-        this.receiverWallet = receiverWallet;
+    public Transaction(Account senderAccount, Account receiverAccount, BigDecimal amount, Status status, Type type) {
+        this.senderAccount = senderAccount;
+        this.receiverAccount = receiverAccount;
         this.amount = amount;
         this.timestamp = LocalDateTime.now();
         this.status = status;
         this.type = type;
     }
 
-
     // Getters and Setters
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
 
-    public Wallet getSenderWallet() { return senderWallet; }
-    public void setSenderWallet(Wallet senderWallet) { this.senderWallet = senderWallet; }
+    public Account getSenderAccount() { return senderAccount; }
+    public void setSenderAccount(Account senderAccount) { this.senderAccount = senderAccount; }
 
-    public Wallet getReceiverWallet() { return receiverWallet; }
-    public void setReceiverWallet(Wallet receiverWallet) { this.receiverWallet = receiverWallet; }
+    public Account getReceiverAccount() { return receiverAccount; }
+    public void setReceiverAccount(Account receiverAccount) { this.receiverAccount = receiverAccount; }
 
     public BigDecimal getAmount() { return amount; }
     public void setAmount(BigDecimal amount) { this.amount = amount; }
